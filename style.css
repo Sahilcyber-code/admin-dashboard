@@ -1,0 +1,73 @@
+:root {
+  --bg: white;
+  --text: black;
+  --card: #f0f0f0;
+}
+
+body.dark {
+  --bg: #111;
+  --text: white;
+  --card: #222;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.layout {
+  display: grid;
+  grid-template-areas:
+    "header header"
+    "sidebar main"
+    "footer footer";
+  grid-template-columns: 200px 1fr;
+  grid-template-rows: 60px 1fr 50px;
+  min-height: 100vh;
+}
+
+.header {
+  grid-area: header;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 20px;
+  border-bottom: 1px solid gray;
+}
+
+.sidebar {
+  grid-area: sidebar;
+  padding: 15px;
+  border-right: 1px solid gray;
+}
+
+.sidebar a {
+  display: block;
+  margin: 10px 0;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.main {
+  grid-area: main;
+  padding: 20px;
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.card {
+  background: var(--card);
+  padding: 20px;
+  text-align: center;
+  border-radius: 10px;
+}
+
+.footer {
+  grid-area: footer;
+  text-align: center;
+  padding: 15px;
+  border-top: 1px solid gray;
+}
